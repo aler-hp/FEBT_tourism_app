@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#FFF9FB" />
+    <title>ChaskiX — Arequipa WebAR</title>
+  </head>
+  <body>
+    <main
+      id="app"
+      data-auth="unauthenticated"
+      data-tab="home"
+      data-state="start"
+      data-camera="inactive"
+      data-audio-active="false"
+    >
+      <!-- Display 4: Login Screen (Initial Entry Point) -->
+      <section
+        id="login-screen"
+        class="login-screen"
+        aria-label="Inicio de sesión"
+      >
+        <div class="login-container">
+          <header class="login-header">
+            <span class="login-eyebrow">
+              <span class="login-accent-dot" aria-hidden="true"></span>
+              Arequipa • Guía WebAR
+            </span>
+            <h1 class="login-title">
+              Chaski<span class="login-title-accent">X</span>
+            </h1>
+            <p class="login-tagline">
+              Patrimonio y experiencias AR en tu ciudad
+            </p>
+          </header>
+
+          <form id="login-form" class="login-form" novalidate>
+            <label class="field-group" for="login-username">
+              <span class="field-label">Email o Usuario</span>
+              <input
+                id="login-username"
+                class="field-input"
+                type="text"
+                inputmode="email"
+                autocomplete="username"
+                placeholder="explorador@chaskix.pe"
+              />
+            </label>
+
+            <label class="field-group" for="login-password">
+              <span class="field-label">Contraseña</span>
+              <input
+                id="login-password"
+                class="field-input"
+                type="password"
+                autocomplete="current-password"
+                placeholder="••••••••"
+              />
+            </label>
+
+            <div class="login-actions">
+              <button
+                id="login-submit-btn"
+                class="btn-primary btn-full"
+                type="submit"
+              >
+                Iniciar Sesión
+              </button>
+              <button
+                id="guest-login-btn"
+                class="btn-secondary-outline btn-full"
+                type="button"
+              >
+                Continuar como invitado
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Display 3: Home & Discovery Screen -->
+      <section
+        id="home-screen"
+        class="tab-screen home-screen"
+        aria-label="Inicio y descubrimiento"
+      >
+        <header class="home-header">
+          <h1 class="home-title">
+            Estás en <span class="home-location-accent">Arequipa</span>
+          </h1>
+          <p class="home-subtitle">
+            Explora puntos históricos y experiencias AR
+          </p>
+        </header>
+
+        <div class="quick-access-section">
+          <button
+            id="quick-access-card"
+            class="quick-access-card"
+            type="button"
+            aria-label="Abrir última experiencia"
+          >
+            <span
+              id="quick-access-thumb"
+              class="quick-access-thumb"
+              aria-hidden="true"
+            >
+              <span id="quick-access-fallback" class="quick-access-fallback">
+                RR
+              </span>
+              <img
+                id="quick-access-image"
+                class="quick-access-image"
+                alt=""
+              />
+            </span>
+
+            <span class="quick-access-copy">
+              <span class="quick-access-eyebrow">ÚLTIMA EXPERIENCIA</span>
+              <span id="quick-access-title" class="quick-access-title">
+                Rocoto Relleno
+              </span>
+              <span
+                id="quick-access-category"
+                class="quick-access-category"
+              >
+                Gastronomía Tradicional • Arequipa
+              </span>
+            </span>
+
+            <span class="quick-access-cta" aria-hidden="true">Abrir →</span>
+          </button>
+        </div>
+
+        <div class="carousel-section">
+          <div class="section-label-row">
+            <span class="section-eyebrow">Destacados cerca de ti</span>
+          </div>
+          <div
+            id="experience-carousel"
+            class="experience-carousel"
+            aria-label="Experiencias destacadas en Arequipa"
+          ></div>
+        </div>
+      </section>
+
+      <!-- Display 3: Experiences (Experiencias) Progress Screen -->
+      <section
+        id="experiences-screen"
+        class="tab-screen experiences-screen"
+        aria-label="Experiencias y progreso"
+      >
+        <header class="subscreen-header">
+          <h1 class="subscreen-title">Experiencias</h1>
+          <p class="subscreen-subtitle">
+            Tu avance por el patrimonio y los sabores de Arequipa
+          </p>
+        </header>
+
+        <div
+          id="experiences-list"
+          class="experiences-list"
+          aria-label="Lista de experiencias con progreso"
+        ></div>
+      </section>
+
+      <!-- Display 3: Search (Buscar) Screen -->
+      <section
+        id="search-screen"
+        class="tab-screen search-screen"
+        aria-label="Buscar experiencias"
+      >
+        <header class="subscreen-header">
+          <h1 class="subscreen-title">Buscar</h1>
+          <p class="subscreen-subtitle">
+            Encuentra rutas, monumentos y gastronomía
+          </p>
+        </header>
+
+        <div class="search-bar-wrap">
+          <svg
+            class="search-bar-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="M21 21l-4.35-4.35" />
+          </svg>
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            placeholder="Buscar UNSA, sillar, rocoto…"
+            autocomplete="off"
+          />
+        </div>
+
+        <div id="search-results" class="search-results"></div>
+      </section>
+
+      <!-- Display 3: Profile (Perfil) Screen -->
+      <section
+        id="profile-screen"
+        class="tab-screen profile-screen"
+        aria-label="Perfil de explorador"
+      >
+        <header class="subscreen-header">
+          <h1 class="subscreen-title">Perfil</h1>
+          <p class="subscreen-subtitle">Tu recorrido cultural en Arequipa</p>
+        </header>
+
+        <div class="profile-card">
+          <div id="profile-avatar" class="profile-avatar" aria-hidden="true">
+            EX
+          </div>
+          <div class="profile-identity">
+            <h2 id="profile-name" class="profile-name">Explorador</h2>
+            <p id="profile-location" class="profile-location">Arequipa, Perú</p>
+          </div>
+          <div class="profile-stat">
+            <span id="profile-scan-count" class="profile-stat-value">0</span>
+            <span class="profile-stat-label">Exploradas</span>
+          </div>
+        </div>
+
+        <div class="profile-section-heading">Actividad reciente</div>
+        <div id="profile-history" class="profile-history"></div>
+
+        <div class="profile-logout-wrap">
+          <button
+            id="logout-btn"
+            class="btn-secondary-outline btn-full"
+            type="button"
+          >
+            Cerrar sesión
+          </button>
+        </div>
+      </section>
+
+      <!-- Display 5: Experience Description & Itinerary -->
+      <section
+        id="experience-detail-screen"
+        class="experience-detail-screen"
+        aria-label="Detalle de la experiencia"
+        aria-hidden="true"
+      >
+        <div id="experience-detail-scroll" class="experience-detail-scroll">
+          <div id="experience-detail-hero" class="experience-detail-hero">
+            <div
+              id="experience-detail-gallery"
+              class="experience-detail-gallery"
+              aria-label="Imágenes de la experiencia"
+            ></div>
+            <div
+              id="experience-detail-gallery-dots"
+              class="experience-detail-gallery-dots"
+              aria-label="Selector de imágenes"
+            ></div>
+            <span class="experience-detail-hero-fade" aria-hidden="true"></span>
+          </div>
+
+          <div class="experience-detail-content">
+            <p
+              id="experience-detail-category"
+              class="experience-detail-category"
+            ></p>
+            <h1
+              id="experience-detail-title"
+              class="experience-detail-title"
+            ></h1>
+
+            <div
+              class="experience-detail-metrics"
+              aria-label="Datos del recorrido"
+            >
+              <div class="experience-metric">
+                <span
+                  id="experience-detail-duration"
+                  class="experience-metric-value"
+                ></span>
+                <span class="experience-metric-label">Duración</span>
+              </div>
+
+              <div class="experience-metric">
+                <span
+                  id="experience-detail-distance"
+                  class="experience-metric-value"
+                ></span>
+                <span class="experience-metric-label">Distancia</span>
+              </div>
+
+              <div class="experience-metric">
+                <span
+                  class="experience-metric-value experience-metric-value-rating"
+                >
+                  <span class="experience-metric-star" aria-hidden="true">
+                    ★
+                  </span>
+                  <span id="experience-detail-rating"></span>
+                  <span
+                    id="experience-detail-reviews"
+                    class="experience-metric-reviews"
+                  ></span>
+                </span>
+                <span class="experience-metric-label">Calificación</span>
+              </div>
+            </div>
+
+            <p
+              id="experience-detail-description"
+              class="experience-detail-description"
+            ></p>
+
+            <section
+              class="experience-stops"
+              aria-labelledby="experience-stops-title"
+            >
+              <h2
+                id="experience-stops-title"
+                class="experience-stops-title"
+              >
+                Puntos del recorrido
+              </h2>
+              <ol
+                id="experience-stops-list"
+                class="experience-stops-list"
+              ></ol>
+            </section>
+          </div>
+        </div>
+
+        <button
+          id="experience-detail-back"
+          class="experience-detail-back"
+          type="button"
+          aria-label="Volver a Home"
+        >
+          ←
+        </button>
+
+        <div class="experience-detail-actionbar">
+          <button
+            id="experience-start-route"
+            class="experience-detail-start"
+            type="button"
+          >
+            Iniciar recorrido en mapa
+          </button>
+        </div>
+      </section>
+
+      <!-- Display 1: Full-screen camera viewfinder container managed by Html5Qrcode -->
+      <div id="reader" aria-hidden="true"></div>
+
+      <!-- Display 1: Permission / Start State -->
+      <section
+        id="start-screen"
+        class="start-screen"
+        aria-label="Camera permission prompt"
+      >
+        <div class="start-content">
+          <h1 class="start-title">ChaskiX</h1>
+          <p class="start-instruction">
+            Allow camera access and point at a QR code to scan.
+          </p>
+          <button id="start-btn" class="btn-primary" type="button">
+            Start Scanning
+          </button>
+        </div>
+      </section>
+
+      <!-- Display 1 & 2: Scanning & Verification HUD Overlay -->
+      <div class="hud-layer">
+        <!-- Upper Back Arrow to close info sheet and return -->
+        <button
+          id="back-to-scan-btn"
+          class="back-pill"
+          type="button"
+          aria-label="Volver"
+          title="Volver"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        <button
+          id="simulate-btn"
+          class="dev-pill"
+          type="button"
+          title="Simulate scanning rocoto-relleno"
+        >
+          Test: Rocoto Relleno
+        </button>
+
+        <div id="status-pill" class="status-pill" role="status" aria-live="polite">
+          Point camera at a QR code
+        </div>
+
+        <div id="reticle" class="reticle" aria-hidden="true">
+          <span class="reticle-guide"></span>
+          <span class="reticle-corner top-left"></span>
+          <span class="reticle-corner top-right"></span>
+          <span class="reticle-corner bottom-left"></span>
+          <span class="reticle-corner bottom-right"></span>
+        </div>
+
+        <section
+          id="error-card"
+          class="error-card"
+          role="alert"
+          aria-live="assertive"
+        >
+          <h2 class="error-title">Camera Unavailable</h2>
+          <p id="error-message" class="error-message">
+            Camera access was denied or no camera was detected.
+          </p>
+          <button id="retry-btn" class="btn-primary" type="button">
+            Try Again
+          </button>
+        </section>
+
+        <!-- Display 2: Slide-Up Info Bottom Sheet -->
+        <section
+          id="info-sheet"
+          class="info-sheet"
+          aria-label="Scanned item details"
+          aria-hidden="true"
+        >
+          <button
+            id="sheet-minimize-btn"
+            class="sheet-handle-row"
+            type="button"
+            aria-label="Slide down to minimize details"
+          >
+            <span class="sheet-handle"></span>
+          </button>
+
+          <div id="sheet-body" class="sheet-body">
+            <p id="sheet-category" class="sheet-category"></p>
+            <h2 id="sheet-title" class="sheet-title"></h2>
+
+            <figure class="sheet-figure">
+              <div id="sheet-media" class="sheet-media">
+                <img id="sheet-image" class="sheet-image" alt="" />
+                <div class="sheet-image-fallback" aria-hidden="true">
+                  <span>Photo unavailable offline</span>
+                </div>
+              </div>
+              <figcaption id="sheet-caption" class="sheet-caption"></figcaption>
+            </figure>
+
+            <p id="sheet-description" class="sheet-description"></p>
+          </div>
+        </section>
+
+        <!-- Bottom Spotify-Style Audio Reproduction Box -->
+        <div
+          id="bottom-audio-slot"
+          class="bottom-audio-slot"
+          aria-live="polite"
+        >
+          <div id="audio-player" class="audio-player" data-playing="false">
+            <div id="audio-thumb-wrap" class="audio-thumb-wrap" aria-hidden="true">
+              <img id="audio-thumb-img" class="audio-thumb-img" alt="" />
+              <svg
+                class="audio-thumb-fallback"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+            </div>
+
+            <div class="audio-meta">
+              <span id="audio-title" class="audio-title">
+                Rocoto Relleno — Guía Sonora
+              </span>
+              <span id="audio-subtitle" class="audio-subtitle">
+                <span class="audio-source">Audio Placeholder</span>
+                <span aria-hidden="true">•</span>
+                <span id="audio-time" class="audio-time">0:00 / 1:45</span>
+              </span>
+            </div>
+
+            <div class="audio-actions">
+              <button
+                id="audio-expand-btn"
+                class="audio-expand-btn"
+                type="button"
+                aria-label="Show item details"
+                title="Show item details"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 15l-6-6-6 6" />
+                </svg>
+              </button>
+
+              <button
+                id="audio-toggle-btn"
+                class="audio-toggle-btn"
+                type="button"
+                aria-label="Play audio track"
+              >
+                <svg
+                  class="audio-icon audio-icon-play"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M8 5.5v13l10-6.5-10-6.5z" />
+                </svg>
+                <svg
+                  class="audio-icon audio-icon-pause"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z" />
+                </svg>
+              </button>
+            </div>
+
+            <div
+              id="audio-progress-track"
+              class="audio-progress-track"
+              role="slider"
+              tabindex="0"
+              aria-label="Audio playback progress"
+              aria-valuemin="0"
+              aria-valuemax="105"
+              aria-valuenow="0"
+            >
+              <div id="audio-progress-fill" class="audio-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unrecognized QR Toast -->
+        <div
+          id="qr-toast"
+          class="qr-toast"
+          role="status"
+          aria-live="polite"
+          aria-hidden="true"
+        >
+          <span id="toast-message" class="toast-message"></span>
+          <button
+            id="toast-dismiss-btn"
+            class="toast-dismiss"
+            type="button"
+            aria-label="Dismiss notification"
+          >
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <!-- Display 3: Persistent Glassmorphic Bottom Navigation Bar -->
+      <nav id="bottom-nav" class="bottom-nav" aria-label="Navegación principal">
+        <button
+          class="nav-item"
+          type="button"
+          data-nav-tab="home"
+          aria-current="page"
+        >
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
+          </svg>
+          <span class="nav-label">Home</span>
+        </button>
+
+        <button class="nav-item" type="button" data-nav-tab="search">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7.5" />
+            <path d="M20.5 20.5L16.5 16.5" />
+          </svg>
+          <span class="nav-label">Buscar</span>
+        </button>
+
+        <button
+          id="nav-scan-btn"
+          class="nav-scan-btn"
+          type="button"
+          aria-label="Escanear código QR"
+          title="Escanear código QR"
+        >
+          <span class="nav-scan-circle">
+            <svg
+              class="nav-scan-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 8V5a1 1 0 0 1 1-1h3" />
+              <path d="M20 8V5a1 1 0 0 0-1-1h-3" />
+              <path d="M4 16v3a1 1 0 0 0 1 1h3" />
+              <path d="M20 16v3a1 1 0 0 1-1 1h-3" />
+              <path d="M3 12h18" />
+            </svg>
+          </span>
+          <span class="nav-scan-label">Escanear</span>
+        </button>
+
+        <button class="nav-item" type="button" data-nav-tab="experiences">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 19.5V6.5a1 1 0 0 1 1-1h4.5L12 8l2.5-2.5H19a1 1 0 0 1 1 1v12" />
+            <path d="M4 19.5h16" />
+            <path d="M12 8v11.5" />
+          </svg>
+          <span class="nav-label">Experiencias</span>
+        </button>
+
+        <button class="nav-item" type="button" data-nav-tab="profile">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+          </svg>
+          <span class="nav-label">Perfil</span>
+        </button>
+      </nav>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

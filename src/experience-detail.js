@@ -1,0 +1,257 @@
+const NAME_STOP_WORDS = new Set(["de", "del", "el", "la", "las", "los", "y"]);
+
+function createElement(tag, className, textContent) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (textContent !== undefined) el.textContent = textContent;
+  return el;
+}
+
+function getInitials(value) {
+  const words = String(value || "")
+    .trim()
+    .split(/\s+/)
+    .filter((word) => {
+      const normalized = word.toLowerCase().replace(/[^\p{L}]/gu, "");
+      return normalized && !NAME_STOP_WORDS.has(normalized);
+    });
+
+  return words
+    .slice(0, 2)
+    .map((word) => word.charAt(0))
+    .join("")
+    .toUpperCase();
+}
+
+function formatRating(value) {
+  const rating = Number(value);
+  return Number.isFinite(rating) ? rating.toFixed(1) : "—";
+}
+
+/**
+ * Creates the Display 5 controller for the experience overview and itinerary.
+ * @param {{
+ *   onBack: () => void,
+ *   onStartRoute: (experience: object) => void
+ * }} handlers
+ */
+export function createExperienceDetailController({ onBack, onStartRoute }) {
+  const screenEl = document.getElementById("experience-detail-screen");
+  const scrollEl = document.getElementById("experience-detail-scroll");
+  const galleryEl = document.getElementById("experience-detail-gallery");
+  const galleryDotsEl = document.getElementById(
+    "experience-detail-gallery-dots"
+  );
+  const backBtn = document.getElementById("experience-detail-back");
+  const categoryEl = document.getElementById("experience-detail-category");
+  const titleEl = document.getElementById("experience-detail-title");
+  const durationEl = document.getElementById("experience-detail-duration");
+  const distanceEl = document.getElementById("experience-detail-distance");
+  const ratingEl = document.getElementById("experience-detail-rating");
+  const reviewsEl = document.getElementById("experience-detail-reviews");
+  const descriptionEl = document.getElementById(
+    "experience-detail-description"
+  );
+  const stopsListEl = document.getElementById("experience-stops-list");
+  const startRouteBtn = document.getElementById("experience-start-route");
+
+  let currentExperience = null;
+  let galleryDots = [];
+
+  function updateGalleryDots() {
+    if (galleryDots.length === 0) return;
+
+    const width = galleryEl.clientWidth;
+    if (!width) return;
+
+    const activeIndex = Math.min(
+      galleryDots.length - 1,
+      Math.max(0, Math.round(galleryEl.scrollLeft / width))
+    );
+
+    for (const [index, dot] of galleryDots.entries()) {
+      const isActive = index === activeIndex;
+      dot.classList.toggle("is-active", isActive);
+      if (isActive) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    }
+  }
+
+  function renderGallery(experience) {
+    const images =
+      Array.isArray(experience.images) && experience.images.length > 0
+        ? experience.images
+        : experience.image
+          ? [experience.image]
+          : [];
+    const slides = images.length > 0 ? images : [null];
+    const initials = getInitials(experience.title);
+
+    galleryEl.replaceChildren();
+    galleryDotsEl.replaceChildren();
+    galleryDots = [];
+    galleryEl.setAttribute(
+      "aria-label",
+      `Imágenes de ${experience.title || "la experiencia"}`
+    );
+
+    for (const [index, src] of slides.entries()) {
+      const slide = createElement("div", "experience-detail-slide");
+      const fallback = createElement(
+        "span",
+        "experience-detail-slide-fallback",
+        initials
+      );
+      fallback.setAttribute("aria-hidden", "true");
+      slide.appendChild(fallback);
+
+      if (src) {
+        const img = createElement("img", "experience-detail-slide-image");
+        img.alt =
+          slides.length > 1
+            ? `${experience.title} — imagen ${index + 1}`
+            : experience.title || "";
+        img.loading = index === 0 ? "eager" : "lazy";
+        img.addEventListener("error", () => {
+          slide.classList.add("is-offline");
+        });
+        img.addEventListener("load", () => {
+          slide.classList.remove("is-offline");
+        });
+        img.src = src;
+        slide.appendChild(img);
+      } else {
+        slide.classList.add("is-offline");
+      }
+
+      galleryEl.appendChild(slide);
+    }
+
+    if (slides.length > 1) {
+      galleryDotsEl.hidden = false;
+      for (const [index] of slides.entries()) {
+        const dot = createElement("button", "experience-detail-gallery-dot");
+        dot.type = "button";
+        dot.setAttribute(
+          "aria-label",
+          `Ver imagen ${index + 1} de ${slides.length}`
+        );
+        if (index === 0) {
+          dot.classList.add("is-active");
+          dot.setAttribute("aria-current", "true");
+        }
+        dot.addEventListener("click", () => {
+          galleryEl.scrollTo({
+            left: galleryEl.clientWidth * index,
+            behavior: "smooth",
+          });
+        });
+        galleryDotsEl.appendChild(dot);
+        galleryDots.push(dot);
+      }
+    } else {
+      galleryDotsEl.hidden = true;
+    }
+
+    galleryEl.scrollLeft = 0;
+    updateGalleryDots();
+  }
+
+  galleryEl.addEventListener(
+    "scroll",
+    () => {
+      updateGalleryDots();
+    },
+    { passive: true }
+  );
+
+  function renderStops(experience) {
+    stopsListEl.replaceChildren();
+
+    const stops = [...(experience.stops || [])].sort(
+      (a, b) => Number(a.order) - Number(b.order)
+    );
+
+    for (const [index, stop] of stops.entries()) {
+      const item = createElement("li", "experience-stop");
+      item.dataset.stopId = stop.id || "";
+      if (stop.qrKey) item.dataset.qrKey = stop.qrKey;
+      if (stop.coords) {
+        item.dataset.lat = String(stop.coords.lat);
+        item.dataset.lng = String(stop.coords.lng);
+      }
+      if (stop.hint) item.dataset.hint = stop.hint;
+
+      const badge = createElement(
+        "span",
+        "experience-stop-badge",
+        String(stop.order)
+      );
+      if (index === 0) badge.classList.add("is-first");
+      badge.setAttribute("aria-hidden", "true");
+
+      const body = createElement("div", "experience-stop-body");
+      const head = createElement("div", "experience-stop-head");
+      head.appendChild(
+        createElement("h3", "experience-stop-title", stop.title)
+      );
+
+      if (stop.hasAR) {
+        const arBadge = createElement(
+          "span",
+          "experience-stop-ar",
+          "QR • AR"
+        );
+        if (stop.hint) arBadge.title = stop.hint;
+        head.appendChild(arBadge);
+      }
+
+      body.appendChild(head);
+      body.appendChild(
+        createElement("p", "experience-stop-summary", stop.summary)
+      );
+
+      item.append(badge, body);
+      stopsListEl.appendChild(item);
+    }
+  }
+
+  function open(experience) {
+    if (!experience) return;
+
+    currentExperience = experience;
+    categoryEl.textContent = experience.category || "";
+    titleEl.textContent = experience.title || "";
+    durationEl.textContent = experience.duration || "—";
+    distanceEl.textContent = experience.distance || "—";
+    ratingEl.textContent = formatRating(experience.rating);
+    reviewsEl.textContent = experience.reviewsCount
+      ? `(${experience.reviewsCount.toLocaleString("es-PE")})`
+      : "";
+    descriptionEl.textContent = experience.fullDescription || "";
+    renderGallery(experience);
+    renderStops(experience);
+
+    scrollEl.scrollTop = 0;
+    screenEl.setAttribute("aria-hidden", "false");
+  }
+
+  function close() {
+    currentExperience = null;
+    screenEl.setAttribute("aria-hidden", "true");
+  }
+
+  backBtn.addEventListener("click", () => {
+    onBack?.();
+  });
+
+  startRouteBtn.addEventListener("click", () => {
+    if (currentExperience) onStartRoute?.(currentExperience);
+  });
+
+  return {
+    open,
+    close,
+    getCurrentExperience: () => currentExperience,
+  };
+}
