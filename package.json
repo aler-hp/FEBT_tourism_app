@@ -2,6 +2,7 @@
   "name": "chaskix-webar",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://aler-hp.github.io/FEBT_tourism_app/",
   "type": "module",
   "scripts": {
     "dev": "vite",

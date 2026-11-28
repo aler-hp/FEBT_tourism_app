@@ -2,6 +2,10 @@
 
 Mobile-first WebAR prototype for discovering Arequipa's heritage and gastronomy. The app is built with Vite and vanilla JavaScript, and includes a QR scanner, editorial experience pages, progress views, and high-DPI mockup capture.
 
+**Live demo:** https://aler-hp.github.io/FEBT_tourism_app/
+
+**Repository:** https://github.com/aler-hp/FEBT_tourism_app
+
 ![ChaskiX Home](mockups/02-home.png)
 
 ## Local development
@@ -48,7 +52,7 @@ The workflow at `.github/workflows/deploy-pages.yml` builds the app and deploys 
 One-time repository setup:
 
 ```bash
-git remote add origin https://github.com/<user>/<repo>.git
+git remote add origin https://github.com/aler-hp/FEBT_tourism_app.git
 git push -u origin main
 ```
 
