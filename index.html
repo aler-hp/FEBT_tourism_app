@@ -348,68 +348,119 @@
         </button>
 
         <div
-          id="experience-redemption-bubble"
-          class="experience-redemption-bubble"
-          role="dialog"
-          aria-modal="false"
-          aria-labelledby="experience-redemption-message"
+          id="experience-redemption-layer"
+          class="experience-redemption-layer"
           aria-hidden="true"
         >
-          <button
-            id="experience-redemption-close"
-            class="experience-redemption-close"
-            type="button"
-            aria-label="Cerrar canje de entradas"
-          >
-            ×
-          </button>
+          <div
+            id="experience-redemption-backdrop"
+            class="experience-redemption-backdrop"
+            aria-hidden="true"
+          ></div>
 
-          <p
-            id="experience-redemption-message"
-            class="experience-redemption-message"
-          ></p>
-
-          <form
-            id="experience-redemption-form"
-            class="experience-redemption-form"
-            novalidate
+          <div
+            id="experience-redemption-bubble"
+            class="experience-redemption-bubble"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="experience-redemption-message"
           >
-            <label
-              class="experience-redemption-label"
-              for="experience-redemption-code"
+            <button
+              id="experience-redemption-close"
+              class="experience-redemption-close"
+              type="button"
+              aria-label="Cerrar canje de entradas"
             >
-              Código de acceso
-            </label>
-            <div class="experience-redemption-row">
-              <input
-                id="experience-redemption-code"
-                class="experience-redemption-input"
-                type="text"
-                inputmode="text"
-                maxlength="4"
-                minlength="4"
-                autocomplete="one-time-code"
-                autocapitalize="characters"
-                spellcheck="false"
-                placeholder="••••"
+              ×
+            </button>
+
+            <p
+              id="experience-redemption-message"
+              class="experience-redemption-message"
+            ></p>
+
+            <form
+              id="experience-redemption-form"
+              class="experience-redemption-form"
+              novalidate
+            >
+              <span
+                id="experience-redemption-label"
+                class="experience-redemption-label"
+              >
+                Código de acceso
+              </span>
+
+              <div
+                class="experience-redemption-code-group"
+                role="group"
+                aria-labelledby="experience-redemption-label"
                 aria-describedby="experience-redemption-status"
-              />
+              >
+                <input
+                  id="experience-redemption-code-1"
+                  class="experience-redemption-digit"
+                  type="text"
+                  inputmode="text"
+                  maxlength="1"
+                  autocomplete="one-time-code"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  placeholder="•"
+                  aria-label="Carácter 1 de 4"
+                />
+                <input
+                  id="experience-redemption-code-2"
+                  class="experience-redemption-digit"
+                  type="text"
+                  inputmode="text"
+                  maxlength="1"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  placeholder="•"
+                  aria-label="Carácter 2 de 4"
+                />
+                <input
+                  id="experience-redemption-code-3"
+                  class="experience-redemption-digit"
+                  type="text"
+                  inputmode="text"
+                  maxlength="1"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  placeholder="•"
+                  aria-label="Carácter 3 de 4"
+                />
+                <input
+                  id="experience-redemption-code-4"
+                  class="experience-redemption-digit"
+                  type="text"
+                  inputmode="text"
+                  maxlength="1"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  placeholder="•"
+                  aria-label="Carácter 4 de 4"
+                />
+              </div>
+
               <button
                 class="experience-redemption-submit"
                 type="submit"
               >
                 Canjear
               </button>
-            </div>
-            <p
-              id="experience-redemption-status"
-              class="experience-redemption-status"
-              role="status"
-              aria-live="polite"
-            >
-              4 caracteres
-            </p>
-          </form>
+
+              <p
+                id="experience-redemption-status"
+                class="experience-redemption-status"
+                role="status"
+                aria-live="polite"
+              >
+                4 caracteres
+              </p>
+            </form>
+          </div>
         </div>
 
         <div class="experience-detail-actionbar">

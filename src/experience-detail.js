@@ -63,8 +63,11 @@ export function createExperienceDetailController({ onBack, onStartRoute }) {
   );
   const stopsListEl = document.getElementById("experience-stops-list");
   const startRouteBtn = document.getElementById("experience-start-route");
-  const redemptionBubbleEl = document.getElementById(
-    "experience-redemption-bubble"
+  const redemptionLayerEl = document.getElementById(
+    "experience-redemption-layer"
+  );
+  const redemptionBackdropEl = document.getElementById(
+    "experience-redemption-backdrop"
   );
   const redemptionCloseBtn = document.getElementById(
     "experience-redemption-close"
@@ -75,8 +78,14 @@ export function createExperienceDetailController({ onBack, onStartRoute }) {
   const redemptionMessageEl = document.getElementById(
     "experience-redemption-message"
   );
-  const redemptionCodeInput = document.getElementById(
-    "experience-redemption-code"
+  const redemptionCodeGroupEl = document.querySelector(
+    ".experience-redemption-code-group"
+  );
+  const redemptionCodeInputs = Array.from(
+    document.querySelectorAll(".experience-redemption-digit")
+  );
+  const redemptionSubmitBtn = document.querySelector(
+    ".experience-redemption-submit"
   );
   const redemptionStatusEl = document.getElementById(
     "experience-redemption-status"
@@ -243,9 +252,19 @@ export function createExperienceDetailController({ onBack, onStartRoute }) {
     }
   }
 
+  function clearRedemptionError() {
+    if (!redemptionStatusEl.classList.contains("is-error")) return;
+
+    redemptionStatusEl.textContent = "4 caracteres";
+    redemptionStatusEl.classList.remove("is-error");
+    for (const input of redemptionCodeInputs) {
+      input.removeAttribute("aria-invalid");
+    }
+  }
+
   function closeRedemptionBubble({ restoreFocus = false } = {}) {
-    redemptionBubbleEl.classList.remove("is-open");
-    redemptionBubbleEl.setAttribute("aria-hidden", "true");
+    redemptionLayerEl.classList.remove("is-open");
+    redemptionLayerEl.setAttribute("aria-hidden", "true");
     if (restoreFocus) startRouteBtn.focus();
   }
 
@@ -254,46 +273,106 @@ export function createExperienceDetailController({ onBack, onStartRoute }) {
     redemptionMessageEl.textContent =
       action.message ||
       "Esta experiencia requiere un código de acceso. Acércate al centro cultural para adquirir tu entrada.";
-    redemptionCodeInput.value = "";
-    redemptionCodeInput.removeAttribute("aria-invalid");
+
+    for (const input of redemptionCodeInputs) {
+      input.value = "";
+      input.removeAttribute("aria-invalid");
+    }
+
     redemptionStatusEl.textContent = "4 caracteres";
     redemptionStatusEl.classList.remove("is-error", "is-success");
-    redemptionBubbleEl.classList.add("is-open");
-    redemptionBubbleEl.setAttribute("aria-hidden", "false");
-    requestAnimationFrame(() => redemptionCodeInput.focus());
+    redemptionLayerEl.classList.add("is-open");
+    redemptionLayerEl.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(() => redemptionCodeInputs[0]?.focus());
   }
 
-  redemptionCodeInput.addEventListener("input", () => {
-    const cleanValue = redemptionCodeInput.value
+  for (const [index, input] of redemptionCodeInputs.entries()) {
+    input.addEventListener("input", () => {
+      const cleanValue = input.value
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, "")
+        .slice(0, 1);
+
+      input.value = cleanValue;
+
+      if (cleanValue && index < redemptionCodeInputs.length - 1) {
+        redemptionCodeInputs[index + 1].focus();
+      }
+
+      clearRedemptionError();
+    });
+
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Backspace" && !input.value && index > 0) {
+        event.preventDefault();
+        const previousInput = redemptionCodeInputs[index - 1];
+        previousInput.value = "";
+        previousInput.focus();
+        clearRedemptionError();
+        return;
+      }
+
+      if (event.key === "ArrowLeft" && index > 0) {
+        event.preventDefault();
+        redemptionCodeInputs[index - 1].focus();
+      } else if (
+        event.key === "ArrowRight" &&
+        index < redemptionCodeInputs.length - 1
+      ) {
+        event.preventDefault();
+        redemptionCodeInputs[index + 1].focus();
+      }
+    });
+  }
+
+  redemptionCodeGroupEl?.addEventListener("paste", (event) => {
+    const pastedCode = event.clipboardData
+      ?.getData("text")
       .toUpperCase()
       .replace(/[^A-Z0-9]/g, "")
-      .slice(0, 4);
+      .slice(0, redemptionCodeInputs.length);
 
-    if (redemptionCodeInput.value !== cleanValue) {
-      redemptionCodeInput.value = cleanValue;
+    if (!pastedCode) return;
+
+    event.preventDefault();
+    for (const [index, input] of redemptionCodeInputs.entries()) {
+      input.value = pastedCode[index] || "";
     }
 
-    if (redemptionStatusEl.classList.contains("is-error")) {
-      redemptionStatusEl.textContent = "4 caracteres";
-      redemptionStatusEl.classList.remove("is-error");
-      redemptionCodeInput.removeAttribute("aria-invalid");
-    }
+    const nextIndex = Math.min(
+      pastedCode.length,
+      redemptionCodeInputs.length - 1
+    );
+    redemptionCodeInputs[nextIndex]?.focus();
+    clearRedemptionError();
   });
 
   redemptionFormEl.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const code = redemptionCodeInput.value.trim().toUpperCase();
+    const code = redemptionCodeInputs
+      .map((input) => input.value.trim().toUpperCase())
+      .join("");
+
     if (!/^[A-Z0-9]{4}$/.test(code)) {
-      redemptionCodeInput.setAttribute("aria-invalid", "true");
+      const firstEmptyIndex = Math.max(
+        0,
+        redemptionCodeInputs.findIndex((input) => !input.value)
+      );
+
+      for (const input of redemptionCodeInputs) {
+        input.setAttribute("aria-invalid", "true");
+      }
       redemptionStatusEl.textContent = "Ingresa los 4 caracteres de tu código.";
       redemptionStatusEl.classList.add("is-error");
       redemptionStatusEl.classList.remove("is-success");
-      redemptionCodeInput.focus();
+      redemptionCodeInputs[firstEmptyIndex]?.focus();
       return;
     }
 
-    redemptionCodeInput.removeAttribute("aria-invalid");
+    for (const input of redemptionCodeInputs) {
+      input.removeAttribute("aria-invalid");
+    }
     redemptionStatusEl.textContent =
       "Código recibido. La validación con la UNSA estará disponible próximamente.";
     redemptionStatusEl.classList.remove("is-error");
@@ -304,12 +383,37 @@ export function createExperienceDetailController({ onBack, onStartRoute }) {
     closeRedemptionBubble({ restoreFocus: true });
   });
 
+  redemptionBackdropEl.addEventListener("click", () => {
+    closeRedemptionBubble({ restoreFocus: true });
+  });
+
   screenEl.addEventListener("keydown", (event) => {
-    if (
-      event.key === "Escape" &&
-      redemptionBubbleEl.classList.contains("is-open")
-    ) {
+    if (!redemptionLayerEl.classList.contains("is-open")) return;
+
+    if (event.key === "Escape") {
       closeRedemptionBubble({ restoreFocus: true });
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+
+    const focusableElements = [
+      redemptionCloseBtn,
+      ...redemptionCodeInputs,
+      redemptionSubmitBtn,
+    ].filter(Boolean);
+
+    if (focusableElements.length === 0) return;
+
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    if (event.shiftKey && document.activeElement === firstElement) {
+      event.preventDefault();
+      lastElement.focus();
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+      event.preventDefault();
+      firstElement.focus();
     }
   });
 
