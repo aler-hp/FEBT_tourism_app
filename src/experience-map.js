@@ -6,9 +6,12 @@ function getMapStops(experience) {
 
 /**
  * Creates the static Display 6 route map controller.
- * @param {{ onBack: () => void }} handlers
+ * @param {{
+ *   onBack: () => void,
+ *   onScanQr: (experience: object, stop: object) => void
+ * }} handlers
  */
-export function createExperienceMapController({ onBack }) {
+export function createExperienceMapController({ onBack, onScanQr }) {
   const screenEl = document.getElementById("experience-map-screen");
   const imageEl = document.getElementById("experience-map-image");
   const backBtn = document.getElementById("experience-map-back");
@@ -16,10 +19,10 @@ export function createExperienceMapController({ onBack }) {
   const progressEl = document.getElementById("experience-map-progress");
   const stopTitleEl = document.getElementById("experience-map-stop-title");
   const stopSummaryEl = document.getElementById("experience-map-stop-summary");
-  const previousTitleEl = document.getElementById(
-    "experience-map-previous-title"
-  );
-  const nextTitleEl = document.getElementById("experience-map-next-title");
+  const scanBtn = document.getElementById("experience-map-scan");
+
+  let currentExperience = null;
+  let currentStop = null;
 
   function open(experience) {
     if (!experience?.mapImage) return false;
@@ -29,9 +32,8 @@ export function createExperienceMapController({ onBack }) {
       (stop) => stop.id === experience.currentStopId
     );
     const currentIndex = requestedIndex >= 0 ? requestedIndex : 0;
-    const currentStop = stops[currentIndex];
-    const previousStop = stops[currentIndex - 1];
-    const nextStop = stops[currentIndex + 1];
+    currentExperience = experience;
+    currentStop = stops[currentIndex] || null;
     const distance = experience.distance ? ` · ${experience.distance}` : "";
 
     titleEl.textContent = experience.title || "Recorrido";
@@ -44,8 +46,13 @@ export function createExperienceMapController({ onBack }) {
     }${distance}`;
     stopTitleEl.textContent = currentStop?.title || "Recorrido";
     stopSummaryEl.textContent = currentStop?.summary || "";
-    previousTitleEl.textContent = previousStop?.title || "Inicio del recorrido";
-    nextTitleEl.textContent = nextStop?.title || "Fin del recorrido";
+    scanBtn.hidden = !currentStop?.qrKey;
+    scanBtn.setAttribute(
+      "aria-label",
+      currentStop?.qrKey
+        ? `Escanear el código QR de ${currentStop.title}`
+        : "Escanear código QR"
+    );
 
     screenEl.classList.add("is-open");
     screenEl.setAttribute("aria-hidden", "false");
@@ -56,10 +63,18 @@ export function createExperienceMapController({ onBack }) {
   function close() {
     screenEl.classList.remove("is-open");
     screenEl.setAttribute("aria-hidden", "true");
+    currentExperience = null;
+    currentStop = null;
   }
 
   backBtn.addEventListener("click", () => {
     onBack?.();
+  });
+
+  scanBtn.addEventListener("click", () => {
+    if (currentExperience && currentStop) {
+      onScanQr?.(currentExperience, currentStop);
+    }
   });
 
   screenEl.addEventListener("keydown", (event) => {

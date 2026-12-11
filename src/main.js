@@ -88,6 +88,11 @@ const experienceMap = createExperienceMapController({
   onBack: () => {
     experienceMap.close();
   },
+  onScanQr: () => {
+    experienceMap.close();
+    experienceDetail.close();
+    switchTab("scanner");
+  },
 });
 
 const experienceDetail = createExperienceDetailController({
