@@ -177,29 +177,36 @@
     "category": "Gastronomía Tradicional • Picanterías",
     "badge": "Demo • Rocoto Relleno",
     "description": "Degusta la tradición de las picanterías mistianas empezando por el emblemático rocoto relleno horneado.",
-    "fullDescription": "Las picanterías arequipeñas son espacios de memoria, fuego y conversación. Este recorrido une mercados, cocinas tradicionales y bodegas donde el rocoto relleno, el adobo y la chicha de guiñapo cuentan la historia mestiza de la ciudad.\n\nCamina entre aromas de ají panca, pan de tres puntas y anís, y descubre por qué la gastronomía local es patrimonio vivo de Arequipa.",
+    "fullDescription": "Las picanterías arequipeñas son espacios de memoria, fuego y conversación. Este recorrido parte junto a la Plaza de Armas, avanza hasta la picantería La Nueva Palomino y cierra en el Mercado San Camilo entre aromas de ají panca, rocoto relleno y chicha de guiñapo.\n\nLa ruta conecta la memoria mestiza de la ciudad con sus cocinas y mercados, y permite descubrir por qué la gastronomía local es patrimonio vivo de Arequipa.",
     "image": "images/experiences/sabores-de-arequipa.webp",
-    "progress": 100,
+    "progress": 67,
+    "currentStopId": "picanteria-rocoto",
     "duration": "75 min",
     "distance": "2.3 km",
     "rating": 4.8,
     "reviewsCount": 187,
     "itemKey": "rocoto-relleno",
+    "mapImage": "images/experiences/sabores-route-map.png",
+    "primaryAction": {
+      "type": "map",
+      "label": "Ver mapa del recorrido",
+      "message": "Consulta el avance del recorrido de Sabores de Arequipa."
+    },
     "stops": [
       {
-        "id": "mercado-san-camilo",
+        "id": "plaza-de-armas",
         "order": 1,
-        "title": "Mercado San Camilo",
-        "summary": "Aromas, ajíes y productos del mercado.",
-        "hasAR": true,
-        "qrKey": "mercado-san-camilo",
-        "coords": { "lat": -16.3981, "lng": -71.5352 },
-        "hint": "El QR está en el pasillo de especias."
+        "title": "Plaza de Armas",
+        "summary": "El punto de partida, junto a la catedral.",
+        "hasAR": false,
+        "qrKey": null,
+        "coords": { "lat": -16.3989, "lng": -71.5369 },
+        "hint": "Encuentro junto a la fuente central."
       },
       {
         "id": "picanteria-rocoto",
         "order": 2,
-        "title": "Picantería La Nueva Palomino",
+        "title": "La Nueva Palomino",
         "summary": "El rocoto relleno de la casa.",
         "hasAR": true,
         "qrKey": "rocoto-relleno",
@@ -207,14 +214,14 @@
         "hint": "Escanea el plato junto a la mesa de barro."
       },
       {
-        "id": "ruta-queso-anis",
+        "id": "mercado-san-camilo",
         "order": 3,
-        "title": "Ruta del Queso y el Anís",
-        "summary": "Quesos serranos y anís tradicional.",
-        "hasAR": false,
-        "qrKey": null,
-        "coords": { "lat": -16.4022, "lng": -71.5371 },
-        "hint": "Última parada junto a la bodega."
+        "title": "Mercado San Camilo",
+        "summary": "Aromas, ajíes y cierre del recorrido.",
+        "hasAR": true,
+        "qrKey": "mercado-san-camilo",
+        "coords": { "lat": -16.3981, "lng": -71.5352 },
+        "hint": "El QR está en el pasillo de especias."
       }
     ]
   }

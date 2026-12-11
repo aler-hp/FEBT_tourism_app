@@ -9,6 +9,7 @@ These images are now wired into the app.
 - `sillar.jpg` → Ruta del Sillar
 - `santa catalina.jpg` → Monasterio de Santa Catalina
 - `sabores-de-arequipa.webp` → Sabores de Arequipa
+- `sabores-route-map.png` → static street-map capture for the Sabores route
 
 Referenced from `src/data/experiences.json`:
 

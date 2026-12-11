@@ -105,16 +105,12 @@ const experienceDetail = createExperienceDetailController({
       return;
     }
 
-    const hasMappedStops = (experience.stops || []).some(
-      (stop) => stop.coords
-    );
-
-    if (hasMappedStops) {
+    if (experience.mapImage) {
       experienceMap.open(experience);
       return;
     }
 
-    ui.showNotice(`Ruta de ${experience.title}: mapa próximamente`, {
+    ui.showNotice(`Mapa de ${experience.title}: próximamente`, {
       durationMs: 2800,
     });
   },

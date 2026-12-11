@@ -65,7 +65,7 @@ src/
   login.js                mock localStorage auth
   home.js                 Home carousel, progress list, search, profile
   experience-detail.js    Display 5 experience overview and itinerary
-  experience-map.js       Display 6 route map with numbered stops
+  experience-map.js       Display 6 static route map and current-stop card
   scanner.js              html5-qrcode wrapper
   ui.js                   full-screen item page, 3D/AR viewer, audio player, notices
   last-accessed.js        last opened item persistence
@@ -85,4 +85,4 @@ mockups/                  generated high-DPI PNGs
 - QR scanning requires camera permission and a secure context (`localhost` or HTTPS).
 - The scanned Rocoto Relleno page uses a full-screen layout with a top-left back arrow.
 - Rocoto Relleno includes an interactive GLB viewer with WebXR, Android Scene Viewer, and iOS Quick Look AR modes. Quick Look additionally requires a matching USDZ `ios-src` file on iOS devices.
-- Route maps use Leaflet with OpenStreetMap tiles, so the map layer requires an internet connection.
+- The Sabores route map uses a static OpenStreetMap capture stored locally in `public/images/experiences/`; no live map tiles are loaded in the app.
