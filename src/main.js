@@ -1,3 +1,4 @@
+import "@google/model-viewer";
 import "./theme.css";
 import "./style.css";
 import items from "./data/items.json";
@@ -70,6 +71,14 @@ const ui = createUiController({
     }
     setState("detected");
     ui.openInfoSheet(activeItem, { preserveAudio: true });
+  },
+  onArSessionStarted: () => {
+    if (currentTab === "scanner" && scanner.isActive()) {
+      scanner.stop().catch(() => {
+        // AR can still launch if the camera was already released.
+      });
+      appEl.dataset.camera = "inactive";
+    }
   },
 });
 

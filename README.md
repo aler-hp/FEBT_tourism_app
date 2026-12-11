@@ -1,6 +1,6 @@
 # ChaskiX — Arequipa WebAR
 
-Mobile-first WebAR prototype for discovering Arequipa's heritage and gastronomy. The app is built with Vite and vanilla JavaScript, and includes a QR scanner, editorial experience pages, progress views, and high-DPI mockup capture.
+Mobile-first WebAR prototype for discovering Arequipa's heritage and gastronomy. The app is built with Vite and vanilla JavaScript, and includes a QR scanner, interactive 3D/AR item pages, editorial experience pages, progress views, and high-DPI mockup capture.
 
 **Live demo:** https://aler-hp.github.io/FEBT_tourism_app/
 
@@ -44,9 +44,8 @@ node node_modules/playwright/cli.js install chromium
 
 The workflow at `.github/workflows/deploy-pages.yml` builds the app and deploys `dist/` whenever `main` is pushed.
 
-- For project pages (`https://<user>.github.io/<repo>/`), the workflow automatically sets `VITE_BASE_PATH` to `/<repo>/`.
-- For user/org pages (`https://<user>.github.io/`), it uses `/`.
-- Images in `src/data/*.json` use document-relative paths so they work under the Pages base path.
+- Vite uses `base: "./"`, so assets, images, and 3D models resolve correctly under any GitHub Pages path.
+- Images and the GLB model use document-relative paths in `src/data/*.json`.
 - `actions/configure-pages` is configured to enable Pages if necessary.
 
 One-time repository setup:
@@ -67,7 +66,7 @@ src/
   home.js                 Home carousel, progress list, search, profile
   experience-detail.js    Display 5 experience overview and itinerary
   scanner.js              html5-qrcode wrapper
-  ui.js                   full-screen item page, audio player, notices
+  ui.js                   full-screen item page, 3D/AR viewer, audio player, notices
   last-accessed.js        last opened item persistence
   data/                   experience and item metadata
   style.css               display styles
@@ -75,6 +74,7 @@ src/
 scripts/
   capture-mockups.mjs     Playwright mockup capture
 public/images/            local experience and item photos
+public/models/            local GLB models for the 3D/AR viewer
 mockups/                  generated high-DPI PNGs
 ```
 
@@ -82,4 +82,5 @@ mockups/                  generated high-DPI PNGs
 
 - Authentication is mocked in `localStorage`; no credentials are sent anywhere.
 - QR scanning requires camera permission and a secure context (`localhost` or HTTPS).
-- The scanned Rocoto Relleno page currently uses a full-screen layout with a top-left back arrow.
+- The scanned Rocoto Relleno page uses a full-screen layout with a top-left back arrow.
+- Rocoto Relleno includes an interactive GLB viewer with WebXR, Android Scene Viewer, and iOS Quick Look AR modes. Quick Look additionally requires a matching USDZ `ios-src` file on iOS devices.

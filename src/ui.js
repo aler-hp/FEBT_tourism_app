@@ -37,13 +37,15 @@ function setImageSource(imgEl, containerEl, src, alt) {
  * @param {{
  *   onBackToScan: () => void,
  *   onMinimizeSheet?: () => void,
- *   onExpandSheet?: () => void
+ *   onExpandSheet?: () => void,
+ *   onArSessionStarted?: () => void
  * }} handlers
  */
 export function createUiController({
   onBackToScan,
   onMinimizeSheet,
   onExpandSheet,
+  onArSessionStarted,
 }) {
   const appEl = document.getElementById("app");
   const backToScanBtn = document.getElementById("back-to-scan-btn");
@@ -73,6 +75,74 @@ export function createUiController({
 
   let toastTimer = null;
   let activeToastDismissCallback = null;
+  let arModelViewer = null;
+
+  function getArModelViewer() {
+    if (arModelViewer) return arModelViewer;
+
+    const viewer = document.createElement("model-viewer");
+    viewer.className = "sheet-model-viewer";
+    viewer.setAttribute("camera-controls", "");
+    viewer.setAttribute("auto-rotate", "");
+    viewer.setAttribute("shadow-intensity", "1");
+    viewer.setAttribute("ar", "");
+    viewer.setAttribute("ar-modes", "webxr scene-viewer quick-look");
+    viewer.setAttribute("environment-image", "neutral");
+
+    const arButton = document.createElement("button");
+    arButton.type = "button";
+    arButton.slot = "ar-button";
+    arButton.className = "sheet-ar-button";
+    arButton.textContent = "Ver en tu espacio (AR)";
+    arButton.setAttribute(
+      "aria-label",
+      "Ver este modelo en tu espacio con realidad aumentada"
+    );
+
+    // model-viewer activates AR from its AR-button slot container. This
+    // listener only releases the QR camera before the handoff begins.
+    arButton.addEventListener("click", () => {
+      onArSessionStarted?.();
+    });
+
+    viewer.appendChild(arButton);
+    viewer.addEventListener("ar-status", (event) => {
+      if (event.detail?.status === "session-started") {
+        onArSessionStarted?.();
+      }
+    });
+
+    arModelViewer = viewer;
+    return viewer;
+  }
+
+  function renderSheetMedia(item) {
+    if (item.arModel) {
+      const viewer = getArModelViewer();
+      viewer.setAttribute("src", item.arModel);
+      viewer.setAttribute("poster", item.image || "");
+      viewer.setAttribute("alt", item.title || "");
+      viewer.removeAttribute("paused");
+      mediaEl.classList.remove("is-offline");
+      mediaEl.classList.add("has-model");
+
+      if (viewer.parentElement !== mediaEl) {
+        mediaEl.appendChild(viewer);
+      }
+      return;
+    }
+
+    mediaEl.classList.remove("has-model");
+    if (arModelViewer?.parentElement === mediaEl) {
+      mediaEl.removeChild(arModelViewer);
+    }
+    setImageSource(
+      imageEl,
+      mediaEl,
+      item.image,
+      item.imageCaption || item.title || ""
+    );
+  }
 
   // Placeholder audio playback state (ready to swap for real <audio> src later)
   let audioDuration = PLACEHOLDER_DURATION_SEC;
@@ -312,7 +382,7 @@ export function createUiController({
       pauseAudio();
     }
 
-    setImageSource(imageEl, mediaEl, item.image, item.imageCaption || item.title || "");
+    renderSheetMedia(item);
     setImageSource(audioThumbImg, audioThumbWrap, item.image, "");
 
     appEl.dataset.audioActive = "true";
@@ -327,6 +397,7 @@ export function createUiController({
     sheetEl.style.transform = "";
     sheetEl.setAttribute("aria-hidden", "true");
     audioPlayerEl.dataset.sheetOpen = "false";
+    arModelViewer?.setAttribute("paused", "");
   }
 
   function showNotice(message, { durationMs = 2500, onDismiss = null } = {}) {

@@ -11,6 +11,7 @@
     "mockups": "node scripts/capture-mockups.mjs"
   },
   "dependencies": {
+    "@google/model-viewer": "^4.4.0",
     "html5-qrcode": "^2.3.8"
   },
   "devDependencies": {

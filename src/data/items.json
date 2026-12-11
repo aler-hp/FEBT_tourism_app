@@ -3,6 +3,7 @@
     "category": "Gastronomía Tradicional • Arequipa",
     "title": "Rocoto Relleno",
     "image": "images/items/rocoto.jpg",
+    "arModel": "./models/base_basic_pbr.glb",
     "imageCaption": "Rocoto relleno horneado servido con pastel de papa",
     "description": "Plato emblemático de la cocina arequipeña preparado con rocotos desvenados y rellenos de carne picada, pasas, aceitunas y especias, coronados con queso derretido y horneados junto al tradicional pastel de papa.\n\nPara suavizar el intenso picor natural del rocoto (Capsicum pubescens), los frutos enteros se limpian cuidadosamente de semillas y venas antes de hervirse en varias tandas de agua con sal, azúcar o leche. Este contraste entre el picante profundo de la cáscara y el dulzor del relleno crea el equilibrio característico de la gastronomía mistiana.\n\nEl relleno clásico combina carne de res cortada a cuchillo, cebolla roja, ajo, comino, ají panca, maní tostado molido, pasas negras, aceitunas botija y huevo duro picado. Todo se sella en una fuente de barro con una lámina de queso fresco serrano o queso paria, bañándose ligeramente en una mezcla de leche y huevo batido antes de entrar al horno de leña.\n\nSe sirve tradicionalmente en las picanterías de Arequipa acompañado de una porción generosa de pastel de papa en capas horneadas, chicha de guiñapo y, en celebraciones familiares, junto a otros clásicos regionales como el adobo o el solterito de queso."
   }
