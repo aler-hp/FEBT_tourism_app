@@ -26,6 +26,7 @@ const scanner = createQrScanner("reader");
 let currentTab = "home";
 let currentState = "start";
 let preSimulatedState = "start";
+let detailReturnTab = "home";
 let activeItem = null;
 
 function setState(nextState) {
@@ -107,9 +108,6 @@ const home = createHomeController({
   onOpenItem: (itemKey) => {
     handleQrDetected(itemKey);
   },
-  onOpenScanner: () => {
-    switchTab("scanner");
-  },
   onOpenExperience: (experience) => {
     openExperienceDetail(experience);
   },
@@ -129,6 +127,7 @@ createLoginController({
 async function openExperienceDetail(experience) {
   if (!experience) return;
 
+  detailReturnTab = currentTab;
   ui.hideToast({ triggerCallback: false });
 
   if (currentTab === "scanner" && scanner.isActive()) {
@@ -149,7 +148,7 @@ function closeExperienceDetail() {
   if (currentTab !== "experience") return;
 
   experienceDetail.close();
-  setActiveTabUi("home");
+  setActiveTabUi(detailReturnTab);
   setState("start");
 }
 

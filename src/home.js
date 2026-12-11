@@ -66,15 +66,10 @@ function createMediaBox(experience, className, fallbackText = experience.title) 
  * Creates the Display 3 controller for Home carousel, Buscar filter, and Perfil view.
  * @param {{
  *   onOpenItem: (itemKey: string) => void,
- *   onOpenScanner: () => void,
  *   onOpenExperience: (experience: object) => void
  * }} handlers
  */
-export function createHomeController({
-  onOpenItem,
-  onOpenScanner,
-  onOpenExperience,
-}) {
+export function createHomeController({ onOpenItem, onOpenExperience }) {
   const carouselEl = document.getElementById("experience-carousel");
   const experiencesListEl = document.getElementById("experiences-list");
   const quickAccessCardEl = document.getElementById("quick-access-card");
@@ -100,14 +95,6 @@ export function createHomeController({
     profileNameEl.textContent = name;
     profileLocationEl.textContent = `${city}, Perú`;
     profileAvatarEl.textContent = name.slice(0, 2).toUpperCase();
-  }
-
-  function handleExperienceSelect(experience) {
-    if (experience.itemKey) {
-      onOpenItem(experience.itemKey);
-      return;
-    }
-    onOpenScanner();
   }
 
   function renderQuickAccess() {
@@ -286,7 +273,8 @@ export function createHomeController({
     for (const exp of matches) {
       const row = createElement("button", "search-item");
       row.type = "button";
-      row.addEventListener("click", () => handleExperienceSelect(exp));
+      row.dataset.experienceId = exp.id;
+      row.addEventListener("click", () => onOpenExperience(exp));
 
       const thumb = createMediaBox(exp, "search-item-thumb");
       const meta = createElement("div", "search-item-meta");
