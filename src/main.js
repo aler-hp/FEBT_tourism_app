@@ -6,6 +6,7 @@ import { createQrScanner } from "./scanner.js";
 import { createUiController } from "./ui.js";
 import { createHomeController } from "./home.js";
 import { createExperienceDetailController } from "./experience-detail.js";
+import { createExperienceMapController } from "./experience-map.js";
 import {
   clearStoredUser,
   createLoginController,
@@ -83,6 +84,12 @@ const ui = createUiController({
   },
 });
 
+const experienceMap = createExperienceMapController({
+  onBack: () => {
+    experienceMap.close();
+  },
+});
+
 const experienceDetail = createExperienceDetailController({
   onBack: () => {
     closeExperienceDetail();
@@ -95,6 +102,15 @@ const experienceDetail = createExperienceDetailController({
         action.message || "La compra de entradas estará disponible pronto.",
         { durationMs: 3800 }
       );
+      return;
+    }
+
+    const hasMappedStops = (experience.stops || []).some(
+      (stop) => stop.coords
+    );
+
+    if (hasMappedStops) {
+      experienceMap.open(experience);
       return;
     }
 
@@ -128,6 +144,7 @@ async function openExperienceDetail(experience) {
   if (!experience) return;
 
   detailReturnTab = currentTab;
+  experienceMap.close();
   ui.hideToast({ triggerCallback: false });
 
   if (currentTab === "scanner" && scanner.isActive()) {
@@ -147,6 +164,7 @@ async function openExperienceDetail(experience) {
 function closeExperienceDetail() {
   if (currentTab !== "experience") return;
 
+  experienceMap.close();
   experienceDetail.close();
   setActiveTabUi(detailReturnTab);
   setState("start");

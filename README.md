@@ -1,6 +1,6 @@
 # ChaskiX — Arequipa WebAR
 
-Mobile-first WebAR prototype for discovering Arequipa's heritage and gastronomy. The app is built with Vite and vanilla JavaScript, and includes a QR scanner, interactive 3D/AR item pages, editorial experience pages, progress views, and high-DPI mockup capture.
+Mobile-first WebAR prototype for discovering Arequipa's heritage and gastronomy. The app is built with Vite and vanilla JavaScript, and includes a QR scanner, interactive 3D/AR item pages, editorial experience pages, route maps, progress views, and high-DPI mockup capture.
 
 **Live demo:** https://aler-hp.github.io/FEBT_tourism_app/
 
@@ -65,6 +65,7 @@ src/
   login.js                mock localStorage auth
   home.js                 Home carousel, progress list, search, profile
   experience-detail.js    Display 5 experience overview and itinerary
+  experience-map.js       Display 6 route map with numbered stops
   scanner.js              html5-qrcode wrapper
   ui.js                   full-screen item page, 3D/AR viewer, audio player, notices
   last-accessed.js        last opened item persistence
@@ -84,3 +85,4 @@ mockups/                  generated high-DPI PNGs
 - QR scanning requires camera permission and a secure context (`localhost` or HTTPS).
 - The scanned Rocoto Relleno page uses a full-screen layout with a top-left back arrow.
 - Rocoto Relleno includes an interactive GLB viewer with WebXR, Android Scene Viewer, and iOS Quick Look AR modes. Quick Look additionally requires a matching USDZ `ios-src` file on iOS devices.
+- Route maps use Leaflet with OpenStreetMap tiles, so the map layer requires an internet connection.

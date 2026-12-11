@@ -474,6 +474,71 @@
         </div>
       </section>
 
+      <!-- Display 6: Route Map -->
+      <section
+        id="experience-map-screen"
+        class="experience-map-screen"
+        aria-label="Mapa del recorrido"
+        aria-hidden="true"
+      >
+        <div
+          id="experience-map-canvas"
+          class="experience-map-canvas"
+          aria-label="Mapa de paradas"
+        ></div>
+
+        <header class="experience-map-header">
+          <button
+            id="experience-map-back"
+            class="experience-map-back"
+            type="button"
+            aria-label="Volver al detalle de la experiencia"
+          >
+            ←
+          </button>
+          <div class="experience-map-heading">
+            <span class="experience-map-eyebrow">Mapa del recorrido</span>
+            <h1 id="experience-map-title" class="experience-map-title"></h1>
+          </div>
+        </header>
+
+        <div class="experience-map-card">
+          <span
+            id="experience-map-progress"
+            class="experience-map-progress"
+          ></span>
+          <h2
+            id="experience-map-stop-title"
+            class="experience-map-stop-title"
+          ></h2>
+          <p
+            id="experience-map-stop-summary"
+            class="experience-map-stop-summary"
+          ></p>
+
+          <div class="experience-map-controls">
+            <button
+              id="experience-map-prev"
+              class="experience-map-nav"
+              type="button"
+            >
+              ← Anterior
+            </button>
+            <button
+              id="experience-map-next"
+              class="experience-map-nav is-primary"
+              type="button"
+            >
+              Siguiente →
+            </button>
+          </div>
+
+          <p class="experience-map-credit">
+            Datos del mapa © OpenStreetMap contributors
+          </p>
+        </div>
+      </section>
+
       <!-- Display 1: Full-screen camera viewfinder container managed by Html5Qrcode -->
       <div id="reader" aria-hidden="true"></div>
 
