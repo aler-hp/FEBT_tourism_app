@@ -89,15 +89,6 @@ const experienceDetail = createExperienceDetailController({
   onStartRoute: (experience) => {
     const action = experience.primaryAction;
 
-    if (action?.type === "redeem-code") {
-      ui.showNotice(
-        action.message ||
-          "Canjea tu código de acceso para comenzar este recorrido.",
-        { durationMs: 3800 }
-      );
-      return;
-    }
-
     if (action?.type === "purchase") {
       ui.showNotice(
         action.message || "La compra de entradas estará disponible pronto.",

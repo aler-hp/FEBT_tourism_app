@@ -347,6 +347,71 @@
           ←
         </button>
 
+        <div
+          id="experience-redemption-bubble"
+          class="experience-redemption-bubble"
+          role="dialog"
+          aria-modal="false"
+          aria-labelledby="experience-redemption-message"
+          aria-hidden="true"
+        >
+          <button
+            id="experience-redemption-close"
+            class="experience-redemption-close"
+            type="button"
+            aria-label="Cerrar canje de entradas"
+          >
+            ×
+          </button>
+
+          <p
+            id="experience-redemption-message"
+            class="experience-redemption-message"
+          ></p>
+
+          <form
+            id="experience-redemption-form"
+            class="experience-redemption-form"
+            novalidate
+          >
+            <label
+              class="experience-redemption-label"
+              for="experience-redemption-code"
+            >
+              Código de acceso
+            </label>
+            <div class="experience-redemption-row">
+              <input
+                id="experience-redemption-code"
+                class="experience-redemption-input"
+                type="text"
+                inputmode="text"
+                maxlength="4"
+                minlength="4"
+                autocomplete="one-time-code"
+                autocapitalize="characters"
+                spellcheck="false"
+                placeholder="••••"
+                aria-describedby="experience-redemption-status"
+              />
+              <button
+                class="experience-redemption-submit"
+                type="submit"
+              >
+                Canjear
+              </button>
+            </div>
+            <p
+              id="experience-redemption-status"
+              class="experience-redemption-status"
+              role="status"
+              aria-live="polite"
+            >
+              4 caracteres
+            </p>
+          </form>
+        </div>
+
         <div class="experience-detail-actionbar">
           <button
             id="experience-start-route"

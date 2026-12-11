@@ -33,6 +33,7 @@ function getPrimaryAction(experience) {
   return {
     type: action.type || "map",
     label: action.label || "Iniciar recorrido en mapa",
+    message: action.message || "",
   };
 }
 
@@ -62,6 +63,24 @@ export function createExperienceDetailController({ onBack, onStartRoute }) {
   );
   const stopsListEl = document.getElementById("experience-stops-list");
   const startRouteBtn = document.getElementById("experience-start-route");
+  const redemptionBubbleEl = document.getElementById(
+    "experience-redemption-bubble"
+  );
+  const redemptionCloseBtn = document.getElementById(
+    "experience-redemption-close"
+  );
+  const redemptionFormEl = document.getElementById(
+    "experience-redemption-form"
+  );
+  const redemptionMessageEl = document.getElementById(
+    "experience-redemption-message"
+  );
+  const redemptionCodeInput = document.getElementById(
+    "experience-redemption-code"
+  );
+  const redemptionStatusEl = document.getElementById(
+    "experience-redemption-status"
+  );
 
   let currentExperience = null;
   let galleryDots = [];
@@ -224,9 +243,80 @@ export function createExperienceDetailController({ onBack, onStartRoute }) {
     }
   }
 
+  function closeRedemptionBubble({ restoreFocus = false } = {}) {
+    redemptionBubbleEl.classList.remove("is-open");
+    redemptionBubbleEl.setAttribute("aria-hidden", "true");
+    if (restoreFocus) startRouteBtn.focus();
+  }
+
+  function openRedemptionBubble(experience) {
+    const action = getPrimaryAction(experience);
+    redemptionMessageEl.textContent =
+      action.message ||
+      "Esta experiencia requiere un código de acceso. Acércate al centro cultural para adquirir tu entrada.";
+    redemptionCodeInput.value = "";
+    redemptionCodeInput.removeAttribute("aria-invalid");
+    redemptionStatusEl.textContent = "4 caracteres";
+    redemptionStatusEl.classList.remove("is-error", "is-success");
+    redemptionBubbleEl.classList.add("is-open");
+    redemptionBubbleEl.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(() => redemptionCodeInput.focus());
+  }
+
+  redemptionCodeInput.addEventListener("input", () => {
+    const cleanValue = redemptionCodeInput.value
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, "")
+      .slice(0, 4);
+
+    if (redemptionCodeInput.value !== cleanValue) {
+      redemptionCodeInput.value = cleanValue;
+    }
+
+    if (redemptionStatusEl.classList.contains("is-error")) {
+      redemptionStatusEl.textContent = "4 caracteres";
+      redemptionStatusEl.classList.remove("is-error");
+      redemptionCodeInput.removeAttribute("aria-invalid");
+    }
+  });
+
+  redemptionFormEl.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const code = redemptionCodeInput.value.trim().toUpperCase();
+    if (!/^[A-Z0-9]{4}$/.test(code)) {
+      redemptionCodeInput.setAttribute("aria-invalid", "true");
+      redemptionStatusEl.textContent = "Ingresa los 4 caracteres de tu código.";
+      redemptionStatusEl.classList.add("is-error");
+      redemptionStatusEl.classList.remove("is-success");
+      redemptionCodeInput.focus();
+      return;
+    }
+
+    redemptionCodeInput.removeAttribute("aria-invalid");
+    redemptionStatusEl.textContent =
+      "Código recibido. La validación con la UNSA estará disponible próximamente.";
+    redemptionStatusEl.classList.remove("is-error");
+    redemptionStatusEl.classList.add("is-success");
+  });
+
+  redemptionCloseBtn.addEventListener("click", () => {
+    closeRedemptionBubble({ restoreFocus: true });
+  });
+
+  screenEl.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      redemptionBubbleEl.classList.contains("is-open")
+    ) {
+      closeRedemptionBubble({ restoreFocus: true });
+    }
+  });
+
   function open(experience) {
     if (!experience) return;
 
+    closeRedemptionBubble();
     currentExperience = experience;
     categoryEl.textContent = experience.category || "";
     titleEl.textContent = experience.title || "";
@@ -250,6 +340,7 @@ export function createExperienceDetailController({ onBack, onStartRoute }) {
   }
 
   function close() {
+    closeRedemptionBubble();
     currentExperience = null;
     screenEl.setAttribute("aria-hidden", "true");
   }
@@ -259,7 +350,15 @@ export function createExperienceDetailController({ onBack, onStartRoute }) {
   });
 
   startRouteBtn.addEventListener("click", () => {
-    if (currentExperience) onStartRoute?.(currentExperience);
+    if (!currentExperience) return;
+
+    const action = getPrimaryAction(currentExperience);
+    if (action.type === "redeem-code") {
+      openRedemptionBubble(currentExperience);
+      return;
+    }
+
+    onStartRoute?.(currentExperience);
   });
 
   return {

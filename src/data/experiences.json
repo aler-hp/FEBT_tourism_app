@@ -18,8 +18,8 @@
     "reviewsCount": 142,
     "primaryAction": {
       "type": "redeem-code",
-      "label": "Canjear código",
-      "message": "Canjea tu código de acceso en la boletería de la UNSA para comenzar el recorrido."
+      "label": "Adquirir entradas",
+      "message": "Esta experiencia está gestionada por la Universidad Nacional de San Agustín. Para adquirirla, acércate al Centro Cultural UNSA. Si ya tienes tu código, ingrésalo."
     },
     "stops": [
       {
