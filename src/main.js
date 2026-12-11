@@ -87,6 +87,25 @@ const experienceDetail = createExperienceDetailController({
     closeExperienceDetail();
   },
   onStartRoute: (experience) => {
+    const action = experience.primaryAction;
+
+    if (action?.type === "redeem-code") {
+      ui.showNotice(
+        action.message ||
+          "Canjea tu código de acceso para comenzar este recorrido.",
+        { durationMs: 3800 }
+      );
+      return;
+    }
+
+    if (action?.type === "purchase") {
+      ui.showNotice(
+        action.message || "La compra de entradas estará disponible pronto.",
+        { durationMs: 3800 }
+      );
+      return;
+    }
+
     ui.showNotice(`Ruta de ${experience.title}: mapa próximamente`, {
       durationMs: 2800,
     });

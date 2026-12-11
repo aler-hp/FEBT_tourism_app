@@ -28,6 +28,14 @@ function formatRating(value) {
   return Number.isFinite(rating) ? rating.toFixed(1) : "—";
 }
 
+function getPrimaryAction(experience) {
+  const action = experience.primaryAction || {};
+  return {
+    type: action.type || "map",
+    label: action.label || "Iniciar recorrido en mapa",
+  };
+}
+
 /**
  * Creates the Display 5 controller for the experience overview and itinerary.
  * @param {{
@@ -229,6 +237,11 @@ export function createExperienceDetailController({ onBack, onStartRoute }) {
       ? `(${experience.reviewsCount.toLocaleString("es-PE")})`
       : "";
     descriptionEl.textContent = experience.fullDescription || "";
+
+    const primaryAction = getPrimaryAction(experience);
+    startRouteBtn.textContent = primaryAction.label;
+    startRouteBtn.dataset.actionType = primaryAction.type;
+
     renderGallery(experience);
     renderStops(experience);
 

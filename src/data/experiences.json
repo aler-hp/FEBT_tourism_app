@@ -16,6 +16,11 @@
     "distance": "1.2 km",
     "rating": 4.9,
     "reviewsCount": 142,
+    "primaryAction": {
+      "type": "redeem-code",
+      "label": "Canjear código",
+      "message": "Canjea tu código de acceso en la boletería de la UNSA para comenzar el recorrido."
+    },
     "stops": [
       {
         "id": "unsa-portal",
@@ -118,6 +123,11 @@
     "distance": "1.6 km",
     "rating": 4.9,
     "reviewsCount": 215,
+    "primaryAction": {
+      "type": "purchase",
+      "label": "Comprar entrada · S/ 19.90",
+      "message": "La compra de entradas para Santa Catalina estará disponible próximamente."
+    },
     "stops": [
       {
         "id": "catalina-portada",
